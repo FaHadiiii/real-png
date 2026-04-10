@@ -6,7 +6,7 @@
     <title>Real PNG | Fix Fake Transparent Images Instantly</title>
     <meta
       name="description"
-      content="Stop being lied to by fake transparent checkerboards. Convert any fake PNG to a real transparent image instantly in your browser. Fast, private, and brutalist."
+      content="Convert any fake PNG to a real transparent image instantly in your browser. Fast, private, and brutalist."
     />
     <meta
       name="keywords"
@@ -20,10 +20,7 @@
       property="og:description"
       content="Stop being lied to by fake transparent checkerboards. Make them actually transparent."
     />
-    <meta
-      property="og:image"
-      content="https://real-png.example.com/og-image.png"
-    />
+    <meta property="og:image" content="real-png.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -32,8 +29,11 @@
       property="twitter:description"
       content="Convert fake transparent checkerboards to real PNGs instantly."
     />
+    <meta property="twitter:image" content="real-png.png" />
 
-    <link rel="icon" href="checker.ico" type="image/x-icon" />
+    <link rel="icon" href="checker.png" type="image/png" />
+    <link rel="apple-touch-icon" href="checker.png" />
+    <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap"
@@ -145,9 +145,7 @@
         <p id="modal-message">ARE YOU SURE YOU WANT TO DELETE ALL IMAGES?</p>
         <div class="modal-actions">
           <button id="modal-cancel" class="btn-ghost-mini">CANCEL</button>
-          <button id="modal-confirm" class="btn-danger-mini">
-            YES, I'M SURE
-          </button>
+          <button id="modal-confirm" class="btn-danger-mini">CONFIRM</button>
         </div>
       </div>
     </div>

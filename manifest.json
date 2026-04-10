@@ -1,0 +1,17 @@
+{
+  "name": "Real PNG",
+  "short_name": "Real PNG",
+  "description": "Convert fake transparent checkerboards to real PNGs instantly.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "checker.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

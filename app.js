@@ -117,7 +117,6 @@ function renderFileList() {
       : `<div class="placeholder">AWAITING PROCESSING...</div><span class="label">AFTER</span>`;
 
     li.innerHTML = `
-      <button class="remove-btn" onclick="removeFile(${i})">×</button>
       <div class="previews">
         <div class="preview-box before">
           <img src="${fObj.previewUrl}" alt="Original">
@@ -130,7 +129,12 @@ function renderFileList() {
       <div class="file-info">
         <span class="file-name" title="${f.name}">${f.name}</span>
         <span class="file-size">${formatSize(f.size)}</span>
-        <span class="status" id="status-${i}">${fObj.status}</span>
+        <button class="remove-btn" onclick="removeFile(${i})">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
       </div>
     `;
     fileList.appendChild(li);
@@ -229,6 +233,7 @@ clearBtn.addEventListener("click", async () => {
   progressWrap.hidden = true;
   downloadArea.hidden = true;
   setProgress(0, "");
+  updateProcessedCount();
 });
 
 function processInWorker(file, tolerance, dilateRadius, id, shouldCrop) {
