@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build artifacts (analytics bundle should be committed for static site)
+# dist/ - intentionally not ignored so analytics.js is deployed
+
+# Editor directories
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
