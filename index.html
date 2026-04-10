@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real PNG | Fix Fake Transparent Images Instantly</title>
+    <meta
+      name="description"
+      content="Stop being lied to by fake transparent checkerboards. Convert any fake PNG to a real transparent image instantly in your browser. Fast, private, and brutalist."
+    />
+    <meta
+      name="keywords"
+      content="transparent png, checkerboard removal, fix fake png, image transparency tool, brutalist web tool, png background removal"
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="That’s Not PNG 🤬" />
+    <meta
+      property="og:description"
+      content="Stop being lied to by fake transparent checkerboards. Make them actually transparent."
+    />
+    <meta
+      property="og:image"
+      content="https://real-png.example.com/og-image.png"
+    />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="That’s Not PNG 🤬" />
+    <meta
+      property="twitter:description"
+      content="Convert fake transparent checkerboards to real PNGs instantly."
+    />
+
+    <link rel="icon" href="checker.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <div class="main-layout">
+        <!-- Left Panel: Controls & Upload -->
+        <div class="panel left-panel">
+          <div class="hero-section">
+            <div class="banana-cat-wrapper">
+              <img
+                src="https://static.klipy.com/ii/4e7bea9f7a3371424e6c16ebc93252fe/f8/fc/ZLSt8AtAEkZG6il.gif"
+                alt="Banana Cat Walking"
+              />
+            </div>
+            <h1>That’s Not PNG 🤬</h1>
+            <p>Yeah… we’ve all been lied to.</p>
+            <p style="font-size: 17px; margin-top: 16px">
+              Drop your “transparent” PNG here — Let's make it actually
+              transparent.
+            </p>
+          </div>
+
+          <div class="drop-container">
+            <!-- Drop zone -->
+            <div id="drop-zone" class="drop-zone">
+              <div class="drop-icon"></div>
+              <p class="drop-label">
+                DROP IMAGES HERE OR
+                <label for="file-input" class="browse-link">[BROWSE]</label>
+              </p>
+              <p class="drop-sub">JPEG · PNG · WEBP</p>
+              <input
+                type="file"
+                id="file-input"
+                accept="image/*"
+                multiple
+                hidden
+              />
+            </div>
+          </div>
+
+          <div class="controls" id="controls" hidden>
+            <div class="control-row">
+              <label for="tolerance">
+                DETECTION TOLERANCE
+                <span
+                  class="tooltip"
+                  title="How aggressively to detect checkerboard pixels."
+                  >[?]</span
+                >
+              </label>
+              <span id="tolerance-val" class="control-value">30</span>
+            </div>
+            <input type="range" id="tolerance" min="5" max="80" value="30" />
+            <p class="hint">LOW = PRECISE | HIGH = LOOSE</p>
+
+            <div class="control-row checkbox-row" style="margin-top: 20px">
+              <label class="checkbox-container">
+                AUTO-CROP EDGES
+                <input type="checkbox" id="auto-crop" />
+                <span class="checkmark"></span>
+              </label>
+              <span
+                class="tooltip"
+                title="Removes all transparent space around the object after processing."
+                >[?]</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Previews & Results -->
+        <div class="panel right-panel">
+          <div class="right-panel-header">
+            <div class="count-badge" id="processed-count">PROCESSED: 0 / 0</div>
+            <button id="clear-btn" class="btn-clear-mini">CLEAR ALL</button>
+          </div>
+
+          <!-- Progress at center of right side -->
+          <div class="progress-wrap" id="progress-wrap" hidden>
+            <div class="progress-track">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span id="progress-label" class="progress-label">PROCESSING…</span>
+          </div>
+
+          <ul class="file-list" id="file-list"></ul>
+
+          <div class="sidebar-footer">
+            <!-- Download area sticky bottom -->
+            <div class="download-area" id="download-area" hidden>
+              <button id="download-btn" class="btn-primary">
+                DOWNLOAD RESULT
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="modal-overlay" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <h3 id="modal-title">You Sure?</h3>
+        <p id="modal-message">ARE YOU SURE YOU WANT TO DELETE ALL IMAGES?</p>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="btn-ghost-mini">CANCEL</button>
+          <button id="modal-confirm" class="btn-danger-mini">
+            YES, I'M SURE
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JSZip from CDN (must load before app.js) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- app.js loaded as ES module so it can import processor.js if needed -->
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
